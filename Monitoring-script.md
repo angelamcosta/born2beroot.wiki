@@ -1,3 +1,5 @@
+## Explaining the script
+
 Finally, you have to create a simple script called monitoring.sh. It must be developed in bash. At server startup, the script will display some information (listed below) on all terminals every 10 minutes.
 
 ```bash
@@ -55,3 +57,19 @@ Let's break down the script i've created.
 - `free --mega | grep Mem | awk '{ printf("Memory Usage: %.0f/%.0fMB (%.2f%%)\n", $3, $2, $3/$2 * 100.0) }'`
 
    The free command displays the amount of free and used memory in the system. We use the --mega flag to display the amount of memory in MB.
+
+## Creating a cron job
+
+Each user, including root, can have a cron file. These files don't exist by default, but can be created using the `crontab -e` command that's also used to edit a cron file.
+
+In the cron file, we will add the following lines:
+
+```bash
+   */10 * * * * wall monitoring.sh
+   @reboot sleep 20 && /<path_to_your_script>/monitoring.sh
+```
+
+The first line is the cron job that will execute every ten minutes (you can check out [this](https://crontab.guru/#*/10_*_*_*) link to better understand the cron syntax).
+The second line is 
+
+
