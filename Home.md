@@ -6,3 +6,5 @@ This project aims to be an introduction to the wonderful world of virtualization
 
 The subject of the project can be found in [this link](https://raw.githubusercontent.com/angelamcosta/born2beroot/main/en.subject.pdf).
 
+The aim of this wiki is to teach you and guide you through your creation of your Born2BeRoot project. Note that this guide is tailored to be used in the 42 pcs.
+
