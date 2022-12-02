@@ -104,3 +104,15 @@ We will also alter the following lines in the /etc/login.defs file
     PASS_MAX_DAYS   30
     PASS_MIN_DAYS   2
 ```
+
+#### net-tools
+
+To find out our ip, we can also install the net-tools package by using the command:
+
+```
+   apt-get install net-tools
+```
+
+And then, use the command `ip a` to get the current ip address.
+
+**NOTE:** search for the inet <ip> line.
