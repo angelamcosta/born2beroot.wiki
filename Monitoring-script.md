@@ -52,4 +52,5 @@ Let's break down the script i've created.
 ### Memory Usage (as percentage)
 
 - `free --mega | grep Mem | awk '{ printf("Memory Usage: %.0f/%.0fMB (%.2f%%)\n", $3, $2, $3/$2 * 100.0) }'`
+
    The free command displays the amount of free and used memory in the system. We use the --mega flag to display the amount of memory in MB.
