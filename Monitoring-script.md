@@ -43,3 +43,8 @@ Let's break down the script i've created.
 - `echo "CPU(s): $(nproc)"`
 
    The command nproc prints the number of processing units available.
+
+### vCPU(s)
+
+- `echo "vCPU(s): $(cat /proc/cpuinfo | grep processor | wc -l)"`
+   The /proc/cpuinfo file stores CPU and system architecture dependent items. From that, we grep any available vCPU. First cpu will start with 0.
