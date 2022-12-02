@@ -1,0 +1,45 @@
+Finally, you have to create a simple script called monitoring.sh. It must be developed in bash. At server startup, the script will display some information (listed below) on all terminals every 10 minutes.
+
+```bash
+#!/bin/bash
+# Bash script
+
+echo "Operating System: $(. /etc/os-release; echo "$NAME")"
+echo "Kernel: $(uname -r)"
+echo "CPU(s): $(nproc)"
+echo "vCPU(s): $(cat /proc/cpuinfo | grep processor | wc -l)"
+free --mega | grep Mem | awk '{ printf("Memory Usage: %.0f/%.0fMB (%.2f%%)\n", $3, $2, $3/$2 * 100.0) }'
+df -h . | sed 1d | grep -v used | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'
+grep 'cpu ' /proc/stat | awk '{ printf("CPU load: %.2f%%\n", ($2+$4)*100/($2+$4+$5)) }'
+who -b | grep "system boot" | awk '{ print("Last reboot: "$3 " " $4) }'
+echo "Connections TCP: $(ss -tn src :4242 | grep -i "estab" | wc -l) ESTABLISHED"
+echo "User log: $(who | wc -l)"
+echo "Network: IP $(ip addr | grep "inet " | sed 1d | awk '{ print($2) }') ($(ip addr | grep ether | awk '{ print($2) }'))"
+echo "Sudo: $(cat /var/log/sudo/sudo42.log | wc -l | awk '{ print $1/2 }') cmd"
+if grep -q /dev/mapper /etc/fstab
+then
+	echo "LVM is in use"
+else
+	echo "LVM not in use"
+fi
+```
+
+Let's break down the script i've created.
+
+### Operating System
+
+- `echo "Operating System: $(. /etc/os-release; echo "$NAME")"`
+
+   The /etc/os-release and /usr/lib/os-release files contain operating system identification data. From that data, we're extracting the info of the $NAME variable.
+
+### Kernel
+
+- `echo "Kernel: $(uname -r)"`
+
+   The command uname prints system information. We use the command + the `-r` or `--kernel-release` to print the kernel version.
+
+### CPU(s)
+
+- `echo "CPU(s): $(nproc)"`
+
+   The command nproc prints the number of processing units available.
