@@ -32,6 +32,26 @@ Note: *This is the default option, but we will make it explicit.*
     Defaults    log_input, log_output
 ```
 
+**NOTE: You will have to create the sudo folder and the log file manually!**
+
+Go to /var/log folder
+
+```
+    cd /var/log
+```
+
+Then create the folder
+
+```
+    sudo mkdir sudo
+```
+
+Finally, create the log file
+
+```
+    sudo touch <name_of_your_file>.log
+```
+
 -   The TTY mode has to be enabled for security reasons.
 
 ```
@@ -49,7 +69,6 @@ Also in the sudoers file, add your user under the ```# User privilege specificat
 ```
     <your_username>    ALL=(ALL:ALL) ALL
 ```
-
 
 #### Openssh
 
