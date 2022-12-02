@@ -21,7 +21,7 @@ To complete the mandatory part, you must create at least 2 encrypted partitions 
     
 I've created the partitions using the following configs:
     
-    500M - Primary - Beginning - Ext2 - /boot
+    500M - Primary - Beginning - Ext4 - /boot
     
     max - Logical - physical volume for encryption
     
