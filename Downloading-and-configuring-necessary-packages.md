@@ -105,6 +105,10 @@ We will also alter the following lines in the /etc/login.defs file
     PASS_MIN_DAYS   2
 ```
 
+After creating the password rules, you have to enforce them to the already created users. To do that, use the command `sudo nano /etc/shadow` and edit the lines for `root` and `<your_user>`.
+
+At the end of line, you will have something like `:0:99999:7:::`. Those are the PASS_MIN_DAYS, PASS_MAX_DAYS and the PASS_WARN_AGE. You will have to change those lines to `:2:30:7:::`.
+
 #### net-tools
 
 To find out our ip, we can also install the net-tools package by using the command:
