@@ -21,4 +21,10 @@ You can use the user42 group we've created or create a new one.
 
 ### Changing the hostname
 
-The subject states that the hostname of your virtual machine must be your login ending with 42 (e.g., wil42). You will have to modify this hostname during your evaluation.
+The subject states that the hostname of your virtual machine must be your login ending with 42 (e.g., wil42). You will have to modify this hostname during your evaluation. To change the hostname, **login as root** using the `su -` command. Then, execute the command:
+
+```
+    hostnamectl set-hostname <new_name>
+```
+
+After executing the command, type the command `reboot` and press enter. After the reboot, your machine should have the new hostname.
