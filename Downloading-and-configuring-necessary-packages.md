@@ -44,6 +44,12 @@ Note: *This is the default option, but we will make it explicit.*
     Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
 ```
 
+Also in the sudoers file, add your user under the ```# User privilege specification```
+
+```
+    <your_username>    ALL=(ALL:ALL) ALL
+```
+
 
 #### Openssh
 
