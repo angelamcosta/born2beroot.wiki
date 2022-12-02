@@ -115,4 +115,4 @@ To find out our ip, we can also install the net-tools package by using the comma
 
 And then, use the command `ip a` to get the current ip address.
 
-**NOTE:** search for the inet <ip> line.
+**NOTE:** search for the `inet <ip>` line.
