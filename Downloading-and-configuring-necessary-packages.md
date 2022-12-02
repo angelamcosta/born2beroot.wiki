@@ -2,22 +2,6 @@
 
 After unlocking the disk, login with the user created during installation and then use the command `su -` to login as root. You will need a few packages (download only what you will use). I chose to download the following:
 
-#### Openssh
-
-```
-    apt-get install openssh-server
-```
-
-To configure the ssh port and permissions. As per subject instructions, an SSH service will be running on port 4242 only. For security reasons, it must not be possible to connect using SSH as root. We will alter in the /etc/ssh/sshd_config file the lines `#Port 22` to `Port 4242` and `#PermitRootLogin prohibit-password` to `PermitRootLogin no` (both *without* the hashtag). Finally, can use the commands `sudo service ssh restart` and `sudo service ssh status` to check if everything is working accordingly.
-
-#### UFW
-
-```
-    apt-get install ufw
-```
-
-To configure firewall permissions. We can use `ufw status` to check if the service is active (initially it will be inactive). Then, we can use `ufw allow 4242` to allow connections using the 4242 port. Finally, we can use the commands `ufw enable` and `ufw status` to check if the service is active and the ports are correct.
-
 #### Sudo
 
 ```
@@ -59,6 +43,23 @@ Note: *This is the default option, but we will make it explicit.*
 ```
     Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
 ```
+
+
+#### Openssh
+
+```
+    apt-get install openssh-server
+```
+
+To configure the ssh port and permissions. As per subject instructions, an SSH service will be running on port 4242 only. For security reasons, it must not be possible to connect using SSH as root. We will alter in the /etc/ssh/sshd_config file the lines `#Port 22` to `Port 4242` and `#PermitRootLogin prohibit-password` to `PermitRootLogin no` (both *without* the hashtag). Finally, can use the commands `sudo service ssh restart` and `sudo service ssh status` to check if everything is working accordingly.
+
+#### UFW
+
+```
+    apt-get install ufw
+```
+
+To configure firewall permissions. We can use `ufw status` to check if the service is active (initially it will be inactive). Then, we can use `ufw allow 4242` to allow connections using the 4242 port. Finally, we can use the commands `ufw enable` and `ufw status` to check if the service is active and the ports are correct.
 
 #### libpam-pwquality
 
