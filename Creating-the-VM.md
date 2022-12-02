@@ -2,6 +2,17 @@
 
 Since I'm new to system administration, I've chosen Debian because it's more user-friendly and because it has a vast amount of packages in its default repository.
 
+### Machine settings
+
+- Download the LTS of the [debian ISO](https://www.debian.org/download)
+- Click in `New` to create a new VM
+- Choose the name of your vm
+- In the `Machine Folder` section, select the `/nfs/sgoinfre/<your_user>` directory
+- In `Type` select `Linux`
+- In `Version` select `Debian` 
+
+After creating the VM, go to the VM `Settings`, to `Network` and change the field `Attached to:` to `Bridge adapter`.
+
 ### Creating the partitions
 
 To complete the mandatory part, you must create at least 2 encrypted partitions using LVM. I’ve chosen to create the partitions structure of the bonus part. The structure is as shown below:
