@@ -58,6 +58,10 @@ Let's break down the script i've created.
 
    The free command displays the amount of free and used memory in the system. We use the --mega flag to display the amount of memory in MB.
 
+### Disk Usage
+
+- df -h . | sed 1d | grep -v used | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'
+
 ## Creating a cron job
 
 Each user, including root, can have a cron file. These files don't exist by default, but can be created using the `crontab -e` command that's also used to edit a cron file.
