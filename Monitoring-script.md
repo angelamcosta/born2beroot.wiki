@@ -11,7 +11,7 @@ echo "Kernel: $(uname -r)"
 echo "CPU(s): $(nproc)"
 echo "vCPU(s): $(cat /proc/cpuinfo | grep processor | wc -l)"
 free --mega | grep Mem | awk '{ printf("Memory Usage: %.0f/%.0fMB (%.2f%%)\n", $3, $2, $3/$2 * 100.0) }'
-df -h . | sed 1d | grep -v used | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'
+df -h . | sed 1d | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'
 grep 'cpu ' /proc/stat | awk '{ printf("CPU load: %.2f%%\n", ($2+$4)*100/($2+$4+$5)) }'
 who -b | grep "system boot" | awk '{ print("Last reboot: "$3 " " $4) }'
 echo "Connections TCP: $(ss -tn src :4242 | grep -i "estab" | wc -l) ESTABLISHED"
@@ -60,7 +60,9 @@ Let's break down the script i've created.
 
 ### Disk Usage
 
-- df -h . | sed 1d | grep -v used | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'
+- `df -h . | sed 1d | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'`
+
+   The `df` command reports the file system disk space usage, using the option `-h` to print sizes in powers of 1000 and specifying the file `.`. Then we use the command `sed 1d` to delete the first line of the output of the first command and use the data to display the info about the disk usage.
 
 ## Creating a cron job
 
