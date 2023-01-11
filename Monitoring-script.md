@@ -73,6 +73,10 @@ Let's break down the script i've created.
 - `who -b | awk '{ print("Last reboot: "$3 " " $4) }'`
    The command `who` will print information about users who are currently logged in, while the option `-b` will print the time of the last system boot.
 
+### TCP Connections
+
+- `echo "TCP Connections: $(ss -tn src :4242 | grep -i "estab" | wc -l) ESTABLISHED"`
+
 ## Creating a cron job
 
 Each user, including root, can have a cron file. These files don't exist by default, but can be created using the `crontab -e` command that's also used to edit a cron file.
