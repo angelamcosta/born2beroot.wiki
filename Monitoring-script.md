@@ -13,7 +13,7 @@ echo "vCPU(s): $(cat /proc/cpuinfo | grep processor | wc -l)"
 free --mega | grep Mem | awk '{ printf("Memory Usage: %.0f/%.0fMB (%.2f%%)\n", $3, $2, $3/$2 * 100.0) }'
 df -h . | sed 1d | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'
 grep 'cpu ' /proc/stat | awk '{ printf("CPU load: %.2f%%\n", ($2+$4)*100/($2+$4+$5)) }'
-who -b | grep "system boot" | awk '{ print("Last reboot: "$3 " " $4) }'
+who -b | awk '{ print("Last reboot: "$3 " " $4) }'
 echo "Connections TCP: $(ss -tn src :4242 | grep -i "estab" | wc -l) ESTABLISHED"
 echo "User log: $(who | wc -l)"
 echo "Network: IP $(ip addr | grep "inet " | sed 1d | awk '{ print($2) }') ($(ip addr | grep ether | awk '{ print($2) }'))"
@@ -63,6 +63,15 @@ Let's break down the script i've created.
 - `df -h . | sed 1d | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'`
 
    The `df` command reports the file system disk space usage, using the option `-h` to print sizes in powers of 1000 and specifying the file `.`. Then we use the command `sed 1d` to delete the first line of the output of the first command and use the data to display the info about the disk usage.
+
+### CPU Load
+
+   We start by using the command `grep 'cpu' /proc/stat` to
+
+### Last Reboot
+
+- `who -b | awk '{ print("Last reboot: "$3 " " $4) }'`
+   The command `who` will print information about users who are currently logged in, while the option `-b` will print the time of the last system boot.
 
 ## Creating a cron job
 
