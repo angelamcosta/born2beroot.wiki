@@ -6,24 +6,26 @@ Finally, you have to create a simple script called monitoring.sh. It must be dev
 #!/bin/bash
 # Bash script
 
-echo "Operating System: $(. /etc/os-release; echo "$NAME")"
-echo "Kernel: $(uname -r)"
-echo "CPU(s): $(nproc)"
-echo "vCPU(s): $(cat /proc/cpuinfo | grep processor | wc -l)"
-free --mega | grep Mem | awk '{ printf("Memory Usage: %.0f/%.0fMB (%.2f%%)\n", $3, $2, $3/$2 * 100.0) }'
-df -h . | sed 1d | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }'
-grep 'cpu ' /proc/stat | awk '{ printf("CPU load: %.2f%%\n", ($2+$4)*100/($2+$4+$5)) }'
-who -b | awk '{ print("Last reboot: "$3 " " $4) }'
-echo "Connections TCP: $(ss -tn src :4242 | grep -i "estab" | wc -l) ESTABLISHED"
-echo "User log: $(who | wc -l)"
-echo "Network: IP $(ip addr | grep "inet " | sed 1d | awk '{ print($2) }') ($(ip addr | grep ether | awk '{ print($2) }'))"
-echo "Sudo: $(cat /var/log/sudo/sudo42.log | wc -l | awk '{ print $1/2 }') cmd"
-if grep -q /dev/mapper /etc/fstab
-then
-	echo "LVM is in use"
-else
-	echo "LVM not in use"
-fi
+wall "
+Operating System: $(. /etc/os-release; echo "$NAME")
+Kernel: $(uname -r)
+CPU(s): $(nproc)
+vCPU(s): $(cat /proc/cpuinfo | grep processor | wc -l)
+$(free --mega | grep Mem | awk '{ printf("Memory Usage: %.0f/%.0fMB (%.2f%%)\n", $3, $2, $3/$2 * 100.0) }')
+$(df -h . | sed 1d | awk '{ printf("Disk Usage: %.2f/%.2fGb (%.0f%%)\n", $3, $4, $5) }')
+$(grep 'cpu ' /proc/stat | awk '{ printf("CPU load: %.2f%%\n", ($2+$4)*100/($2+$4+$5)) }')
+$(who -b | awk '{ print("Last reboot: "$3 " " $4) }')
+Connections TCP: $(ss -tn src :4242 | grep -i "estab" | wc -l) ESTABLISHED
+User log: $(who | wc -l)
+Network: IP $(ip addr | grep "inet " | sed 1d | awk '{ print($2) }') ($(ip addr | grep ether | awk '{ print($2) }'))
+Sudo: $(cat /var/log/sudo/sudo.log | wc -l | awk '{ print $1/2 }') cmd
+$(if grep -q /dev/mapper /etc/fstab
+	then
+echo "LVM is in use"
+	else
+echo "LVM not in use"
+	fi)
+"
 ```
 
 Let's break down the script i've created.
@@ -84,11 +86,11 @@ Each user, including root, can have a cron file. These files don't exist by de
 In the cron file, we will add the following lines:
 
 ```bash
-   */10 * * * * wall monitoring.sh
-   @reboot sleep 20 && /<path_to_your_script>/monitoring.sh
+   */10 * * * * /usr/local/bin/monitoring.sh
+   @reboot sleep 20 && /usr/local/bin/monitoring.sh
 ```
 
 The first line is the cron job that will execute every ten minutes (you can check out [this](https://crontab.guru/#*/10_*_*_*) link to better understand the cron syntax).
-The second line is 
+The second line is to execute the script 20 seconds after starting the server.
 
 
