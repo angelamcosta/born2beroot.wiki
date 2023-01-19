@@ -28,3 +28,5 @@ The subject states that the hostname of your virtual machine must be your login 
 ```
 
 After executing the command, type the command `reboot` and press enter. After the reboot, your machine should have the new hostname.
+
+*NOTE*: You should also change the hostname in the files `/etc/hosts` and `/etc/hostname` if they're not already using the new name you've set up.
