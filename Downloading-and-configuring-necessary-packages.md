@@ -1,6 +1,6 @@
 ## Downloading and configuring necessary packages
 
-After unlocking the disk, login with the user created during installation and then use the command `su -` to login as root. You will need a few packages (download only what you will use). I chose to download the following:
+After unlocking the disk, login with the user created during installation and then use the command `su -` to login as root. You will need a few packages (download only what you will usenet-tools). I chose to download the following:
 
 #### Sudo
 
@@ -111,14 +111,6 @@ After creating the password rules, you have to enforce them to the already creat
 
 At the end of line, you will have something like `:0:99999:7:::`. Those are the PASS_MIN_DAYS, PASS_MAX_DAYS and the PASS_WARN_AGE. You will have to change those lines to `:2:30:7:::`.
 
-#### net-tools
-
 To find out our ip, we can also install the net-tools package by using the command:
 
-```
-   apt-get install net-tools
-```
-
-And then, use the command `ip a` to get the current ip address.
-
-**NOTE:** search for the `inet <ip>` line.
+And then, use the command `hostname -I` to get the current ip address.
