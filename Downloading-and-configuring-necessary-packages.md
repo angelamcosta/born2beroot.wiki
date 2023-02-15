@@ -111,6 +111,4 @@ After creating the password rules, you have to enforce them to the already creat
 
 At the end of line, you will have something like `:0:99999:7:::`. Those are the PASS_MIN_DAYS, PASS_MAX_DAYS and the PASS_WARN_AGE. You will have to change those lines to `:2:30:7:::`.
 
-To find out our ip, we can also install the net-tools package by using the command:
-
 And then, use the command `hostname -I` to get the current ip address.
